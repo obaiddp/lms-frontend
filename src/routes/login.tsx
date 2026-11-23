@@ -40,10 +40,28 @@ function RouteComponent() {
       setEnabled(true);
     }
   };
+
+  /*
   
   useEffect(() => {
     const token = localStorage.getItem("token");
     const role = localStorage.getItem("role");
+    if (token && role === "1") {
+      const backendUrl = baseUrl.replace(/\/api\/?$/, "");
+      window.location.href = data?.redirectRoute ?? `${backendUrl}/admin/dashboard`;
+    }
+
+    
+  }, [data, router, enabled]);
+
+  */
+  
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    const role = localStorage.getItem("role");
+    if (token && role === "1") {
+      window.location.href = "/admin/dashboard"; // Path suggested by server response
+    }
     if (token && role === "3") {
       window.location.href = "/";
     }
